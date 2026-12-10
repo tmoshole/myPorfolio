@@ -58,6 +58,13 @@
     });
   }
 
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && navLinks && navLinks.classList.contains('is-open')) {
+      closeNav();
+      if (navToggle) navToggle.focus();
+    }
+  });
+
   if (navBackdrop) {
     navBackdrop.addEventListener('click', closeNav);
   }
@@ -76,7 +83,7 @@
       if (!target) return;
       event.preventDefault();
       var top = target.getBoundingClientRect().top + window.pageYOffset - NAV_OFFSET;
-      window.scrollTo({ top: top, behavior: 'smooth' });
+      window.scrollTo({ top: top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       history.replaceState(null, '', targetId);
     });
   });
@@ -97,7 +104,7 @@
 
   if (backToTop) {
     backToTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
   }
 

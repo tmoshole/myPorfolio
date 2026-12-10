@@ -1066,3 +1066,10 @@ footer { padding: 40px 0 60px; }
   .hero-frame { aspect-ratio: 4 / 4.2; }
   .float-chip { display: none; }
 }
+
+/* Engineering case studies and keyboard focus */
+#projects .services-grid, #certifications .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#projects article a { text-decoration: underline; text-underline-offset: 4px; }
+.skills-card h4 { margin-top: 1.2rem; }
+:focus-visible { outline: 2px solid var(--accent-1); outline-offset: 4px; }
+@media (max-width: 620px) { #projects .services-grid, #certifications .services-grid { grid-template-columns: 1fr; } }
